@@ -130,6 +130,7 @@ func _apply_texture_to_mesh() -> void:
 			return
 
 		_leds_material = source_material.duplicate() as BaseMaterial3D
+		_leds_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		_material_target = _mesh_to_affect
 		_material_surface = _albedo_material_index
 

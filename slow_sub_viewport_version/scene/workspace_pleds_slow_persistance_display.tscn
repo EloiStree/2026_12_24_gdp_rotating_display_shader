@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c15ap2kpy0b6r"]
+
+[ext_resource type="PackedScene" uid="uid://bts5kkbgx2h3y" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/scene/prefab/prefab_v_0_rotating_leds_display.tscn" id="1_88efw"]
+
+[node name="PersistenceExperiment" type="Node3D" unique_id=1148841603]
+
+[node name="RotatingLedsDisplay" parent="." unique_id=1217019152 instance=ExtResource("1_88efw")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1623204025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21696615, 0, 1.425905)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=261492880]
+
+[node name="TextureRectDirect" type="TextureRect" parent="CanvasLayer" unique_id=591454209]
+anchors_preset = -1
+anchor_right = 0.14400001
+anchor_bottom = 0.18100001
+offset_right = 0.11198425
+offset_bottom = -0.28800964
+expand_mode = 4
+stretch_mode = 5
+
+[node name="TextureRectPersistance" type="TextureRect" parent="CanvasLayer" unique_id=1879250018]
+anchors_preset = -1
+anchor_left = 0.8611111
+anchor_right = 0.9946945
+anchor_bottom = 0.18100001
+offset_right = 0.11198425
+offset_bottom = -0.28800964
+expand_mode = 4
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1173212553]
+anchors_preset = -1
+anchor_top = 0.9398148
+anchor_right = 0.9921875
+anchor_bottom = 0.962963
+offset_right = 8.0
+offset_bottom = 16.0
+max_value = 3600.0
+step = 0.1
+metadata/_edit_use_anchors_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=438196988]

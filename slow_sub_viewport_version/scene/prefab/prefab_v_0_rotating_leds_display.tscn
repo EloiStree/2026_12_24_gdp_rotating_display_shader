@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bts5kkbgx2h3y"]
+
+[ext_resource type="Script" uid="uid://cd7tf8ta5inyd" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/script/pleds_rotate_node.gd" id="1_bgrec"]
+[ext_resource type="Script" uid="uid://bhaqt8th8dl57" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/script/pleds_subview_to_texture_2d.gd" id="2_v8saq"]
+[ext_resource type="Script" uid="uid://dhu7q2rt4b1un" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/script/pleds_texture_fade_to_transparent_with_time.gd" id="3_16i2j"]
+[ext_resource type="Script" uid="uid://dm5o2i5hi4ip4" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/script/pleds_default_leds_bar_texture.gd" id="4_v8tat"]
+
+[sub_resource type="Environment" id="Environment_ti1ex"]
+background_mode = 4
+background_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_display"]
+shading_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kj8ay"]
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_display"]
+material = SubResource("StandardMaterial3D_kj8ay")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbw85"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_dbw85"]
+material = SubResource("StandardMaterial3D_dbw85")
+size = Vector2(1, 0.012)
+
+[node name="RotatingLedsDisplay" type="Node3D" unique_id=1217019152]
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=979413791]
+canvas_cull_mask = 4294967280
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="CaptureCamera" type="Camera3D" parent="SubViewport" unique_id=1991833839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.78078777)
+cull_mask = 16
+environment = SubResource("Environment_ti1ex")
+projection = 1
+current = true
+near = 0.001
+far = 2.35
+
+[node name="DisplayQuadSubDirect" type="MeshInstance3D" parent="." unique_id=1960517912]
+transform = Transform3D(0.4478723, 0, 0.24394748, 0, 0.51, 0, -0.24394748, 0, 0.4478723, -0.65103453, -0.02790761, 0.75692403)
+visible = false
+material_override = SubResource("StandardMaterial3D_display")
+mesh = SubResource("QuadMesh_display")
+
+[node name="DisplayLightShader" type="MeshInstance3D" parent="." unique_id=1908921756]
+material_override = SubResource("StandardMaterial3D_display")
+mesh = SubResource("QuadMesh_display")
+
+[node name="RotatingAnchor" type="Node3D" parent="." unique_id=301727487]
+
+[node name="PledsRotateNode" type="Node" parent="RotatingAnchor" unique_id=1425627583 node_paths=PackedStringArray("_target_node")]
+script = ExtResource("1_bgrec")
+_target_node = NodePath("..")
+_rotation_speed_in_degrees = 360.0
+metadata/_custom_type_script = "uid://cd7tf8ta5inyd"
+
+[node name="PledsSubviewToTexture2D" type="Node" parent="RotatingAnchor" unique_id=624741856 node_paths=PackedStringArray("_subviewport", "_rect_2d_for_debug", "_quad_for_debug")]
+script = ExtResource("2_v8saq")
+_subviewport = NodePath("../../SubViewport")
+_rect_2d_for_debug = NodePath("")
+_quad_for_debug = NodePath("../../DisplayQuadSubDirect")
+metadata/_custom_type_script = "uid://bhaqt8th8dl57"
+
+[node name="PledsTextureFadeToTransparentWithTime" type="Node" parent="RotatingAnchor" unique_id=425955707 node_paths=PackedStringArray("_debug_texture_rect", "_debug_quad")]
+script = ExtResource("3_16i2j")
+_debug_texture_rect = NodePath("")
+_debug_quad = NodePath("../../DisplayLightShader")
+black_color_cutoff = 0.026
+mask_min_value_for_lerp = 0.01
+
+[node name="PledsDefaultLedsBarTexture" type="Node" parent="RotatingAnchor" unique_id=1690177208 node_paths=PackedStringArray("_mesh_to_affect")]
+script = ExtResource("4_v8tat")
+_mesh_to_affect = NodePath("../LEDBar")
+
+[node name="LEDBar" type="MeshInstance3D" parent="RotatingAnchor" unique_id=431555930]
+layers = 31
+mesh = SubResource("QuadMesh_dbw85")
+
+[connection signal="on_updated_texture" from="RotatingAnchor/PledsSubviewToTexture2D" to="RotatingAnchor/PledsTextureFadeToTransparentWithTime" method="update_with_last_texture"]
