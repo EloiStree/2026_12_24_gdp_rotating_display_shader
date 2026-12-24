@@ -1,3 +1,13 @@
+Ajouter a un project Godot vide:  
+``` cmd
+git clone https://github.com/EloiStree/2026_12_24_gdp_rotating_display_shader.git addons/2026_12_24_gdp_rotating_display_shader
+```
+
+Ajouter a un git existant:    
+``` cmd
+git submodule add https://github.com/EloiStree/2026_12_24_gdp_rotating_display_shader addons/2026_12_24_gdp_rotating_display_shader
+```
+
 # 2026_12_24_gdp_rotating_display_shader
 
 > Some Godot code to train on rotating LED strip displays.
