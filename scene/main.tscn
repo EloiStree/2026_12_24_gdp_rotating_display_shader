@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://d4bumkw7x7vt"]
+
+[ext_resource type="Script" uid="uid://bhaqt8th8dl57" path="res://addons/2026_12_24_gdp_rotating_display_shader/script/pleds_subview_to_texture_2d.gd" id="2_nvr3r"]
+[ext_resource type="Script" uid="uid://cd7tf8ta5inyd" path="res://addons/2026_12_24_gdp_rotating_display_shader/script/pleds_rotate_node.gd" id="2_ti1ex"]
+[ext_resource type="Script" uid="uid://jtrohdr1a7bh" path="res://addons/2026_12_24_gdp_rotating_display_shader/script/pleds_texture_persistance_with_shader.gd" id="2_wi1tn"]
+[ext_resource type="Script" uid="uid://dm5o2i5hi4ip4" path="res://addons/2026_12_24_gdp_rotating_display_shader/script/pleds_default_leds_bar_texture.gd" id="4_dbw85"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_display"]
+shading_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kj8ay"]
+transparency = 2
+alpha_scissor_threshold = 0.395
+alpha_antialiasing_mode = 0
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_display"]
+material = SubResource("StandardMaterial3D_kj8ay")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbw85"]
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_dbw85"]
+material = SubResource("StandardMaterial3D_dbw85")
+size = Vector2(1, 0.012)
+
+[sub_resource type="Environment" id="Environment_ti1ex"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+
+[node name="PersistenceExperiment" type="Node3D" unique_id=1148841603]
+
+[node name="DisplayQuadSubDirect" type="MeshInstance3D" parent="." unique_id=1195845006]
+transform = Transform3D(0.4478723, 0, 0.24394748, 0, 0.51, 0, -0.24394748, 0, 0.4478723, -0.65103453, -0.02790761, 0.75692403)
+material_override = SubResource("StandardMaterial3D_display")
+mesh = SubResource("QuadMesh_display")
+
+[node name="DisplayQuadSubPersistance" type="MeshInstance3D" parent="." unique_id=671168512]
+transform = Transform3D(0.43520087, 0, -0.2658951, 0, 0.51, 0, 0.2658951, 0, 0.43520087, 0.20889014, -0.02790761, 0.75692403)
+material_override = SubResource("StandardMaterial3D_display")
+mesh = SubResource("QuadMesh_display")
+
+[node name="RotatingLedsDisplay" type="Node3D" parent="." unique_id=1199923984]
+
+[node name="RotatingAnchor" type="Node3D" parent="RotatingLedsDisplay" unique_id=1064212281]
+
+[node name="PledsRotateNode" type="Node" parent="RotatingLedsDisplay/RotatingAnchor" unique_id=2050325700 node_paths=PackedStringArray("_target_node")]
+script = ExtResource("2_ti1ex")
+_target_node = NodePath("..")
+_rotation_speed_in_degrees = 360.0
+metadata/_custom_type_script = "uid://cd7tf8ta5inyd"
+
+[node name="PledsSubviewToTexture2D" type="Node" parent="RotatingLedsDisplay/RotatingAnchor" unique_id=1860267120 node_paths=PackedStringArray("_subviewport", "_rect_2d_for_debug", "_quad_for_debug")]
+script = ExtResource("2_nvr3r")
+_subviewport = NodePath("../../../SubViewport")
+_rect_2d_for_debug = NodePath("../../../CanvasLayer/TextureRectDirect")
+_quad_for_debug = NodePath("../../../DisplayQuadSubDirect")
+metadata/_custom_type_script = "uid://bhaqt8th8dl57"
+
+[node name="PledsTexturePersistanceWithShader" type="Node" parent="RotatingLedsDisplay/RotatingAnchor" unique_id=1568748111 node_paths=PackedStringArray("_debug_texture_rect", "_debug_quad")]
+script = ExtResource("2_wi1tn")
+_debug_texture_rect = NodePath("../../../CanvasLayer/TextureRectPersistance")
+_debug_quad = NodePath("../../../DisplayQuadSubPersistance")
+persistence_time_seconds = 2.0
+
+[node name="PledsDefaultLedsBarTexture" type="Node" parent="RotatingLedsDisplay/RotatingAnchor" unique_id=114960286 node_paths=PackedStringArray("_mesh_to_affect")]
+script = ExtResource("4_dbw85")
+_mesh_to_affect = NodePath("../LEDBar")
+
+[node name="LEDBar" type="MeshInstance3D" parent="RotatingLedsDisplay/RotatingAnchor" unique_id=1134850426]
+mesh = SubResource("QuadMesh_dbw85")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1623204025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21696615, 0, 1.425905)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=261492880]
+
+[node name="TextureRectDirect" type="TextureRect" parent="CanvasLayer" unique_id=591454209]
+anchors_preset = -1
+anchor_right = 0.14400001
+anchor_bottom = 0.18100001
+offset_right = 0.11198425
+offset_bottom = -0.28800964
+expand_mode = 4
+stretch_mode = 5
+
+[node name="TextureRectPersistance" type="TextureRect" parent="CanvasLayer" unique_id=1879250018]
+anchors_preset = -1
+anchor_left = 0.8611111
+anchor_right = 0.9946945
+anchor_bottom = 0.18100001
+offset_right = 0.11198425
+offset_bottom = -0.28800964
+expand_mode = 4
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1173212553]
+anchors_preset = -1
+anchor_top = 0.9398148
+anchor_right = 0.9921875
+anchor_bottom = 0.962963
+offset_right = 8.0
+offset_bottom = 16.0
+max_value = 3600.0
+step = 0.1
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2036931188]
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="CaptureCamera" type="Camera3D" parent="SubViewport" unique_id=998709540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.48002672)
+environment = SubResource("Environment_ti1ex")
+projection = 1
+current = true
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=438196988]
+
+[connection signal="on_updated_texture" from="RotatingLedsDisplay/RotatingAnchor/PledsSubviewToTexture2D" to="RotatingLedsDisplay/RotatingAnchor/PledsTexturePersistanceWithShader" method="update_with_last_texture"]
+[connection signal="value_changed" from="CanvasLayer/HSlider" to="RotatingLedsDisplay/RotatingAnchor/PledsRotateNode" method="set_rotation_speed_in_degree"]
