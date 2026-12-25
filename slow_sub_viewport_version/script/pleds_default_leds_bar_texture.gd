@@ -17,9 +17,9 @@ var _leds_material: BaseMaterial3D
 var _material_target: MeshInstance3D
 var _material_surface: int = -1
 
-@export var _lerp_max_color: Color
-@export var _lerp_min_color: Color
-@export var _off_color: Color
+@export var _lerp_max_color: Color = Color(1,0,0)
+@export var _lerp_min_color: Color = Color(0.1, 0,0)
+@export var _off_color: Color = Color(0, 0, 0)
 
 @export var _use_random_at_ready:bool=true
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func set_leds_from_packed_byte_array(pack: PackedByteArray) -> void:
-	var bit_pack_size := ceili(float(_leds_count) / 8.0)
+	var bit_pack_size :int= ceili(float(_leds_count) / 8.0)
 	if pack.size() <= bit_pack_size:
 		set_leds_with_pack_of_bits(pack)
 	elif pack.size() <= _leds_count:
